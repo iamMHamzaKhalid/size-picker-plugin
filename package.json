@@ -1,0 +1,22 @@
+{
+  "name": "size-picker-plugin",
+  "version": "1.0.0",
+  "description": "A size eyedropper for Figma. Capture target layers, then apply a reference layer's width/height to them.",
+  "private": true,
+  "scripts": {
+    "build": "npm run build:code && npm run build:ui",
+    "build:code": "esbuild src/code.ts --bundle --target=es2017 --outfile=dist/code.js",
+    "build:ui": "node scripts/build-ui.js",
+    "watch": "npm run build:ui && esbuild src/code.ts --bundle --target=es2017 --outfile=dist/code.js --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "ts-node src/resizeMath.test.ts",
+    "package": "npm run build && node scripts/package.js"
+  },
+  "devDependencies": {
+    "@figma/plugin-typings": "^1.100.0",
+    "@types/node": "^25.6.2",
+    "esbuild": "^0.21.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.0"
+  }
+}
